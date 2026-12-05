@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mohammad Fahmy · Senior Analytical Engineer (Analytics Engineering)</title>
-<meta name="description" content="Senior Analytical Engineer (analytics engineering) in Cairo: Kimball data models, Airflow pipelines, BigQuery, data quality and reconciliation.">
+<meta name="description" content="Senior Analytical Engineer in Cairo. I turn messy data into clean, trusted data: data models, Airflow pipelines, BigQuery and data quality checks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohammadelsayedfahmy.github.io/">
 <meta property="og:title" content="Mohammad Fahmy · Senior Analytical Engineer">
@@ -203,7 +203,7 @@ section[id]{scroll-margin-top:3.5rem}
   <div class="wrap">
     <h1>Mohammad Fahmy</h1>
     <p class="role"><span class="sr-only">Senior Analytical Engineer at Money Fellows</span><span id="typed" aria-hidden="true">Senior Analytical Engineer @ Money Fellows</span><span class="cursor" aria-hidden="true"></span></p>
-    <p class="lead">Nearly 7 years in data. I design Kimball dimensional models and daily and monthly data marts on a large cloud data warehouse, orchestrated with Apache Airflow and protected by automated data-quality and reconciliation controls. Based in Cairo, Egypt.</p>
+    <p class="lead">Nearly 7 years in data. I turn messy company data into clean, trusted data that teams use every day for reports and decisions. I build data models, automated pipelines with Apache Airflow, and quality checks on a large cloud data warehouse. Based in Cairo, Egypt.</p>
     <nav class="links">
       <a href="https://github.com/MohammadElsayedFahmy">GitHub</a>
       <a href="https://www.linkedin.com/in/mohammadfahmy/">LinkedIn</a>
@@ -224,23 +224,23 @@ section[id]{scroll-margin-top:3.5rem}
 <section class="reveal" id="impact">
   <span class="kick">At a glance</span>
   <h2>Impact</h2>
-  <p class="sub">Results from production work in fintech and enterprise banking analytics.</p>
+  <p class="sub">Real results from my work in fintech and banking.</p>
   <div class="stats">
-    <div class="card stat"><div class="v">&lt;<span class="num" data-to="30">30</span> min</div><div class="l">Financial reconciliation, down from a multi-week manual process</div></div>
-    <div class="card stat"><div class="v"><span class="num" data-to="40">40</span>%</div><div class="l">Lower monthly warehouse costs</div></div>
-    <div class="card stat"><div class="v"><span class="num" data-to="60">60</span>%</div><div class="l">Fewer dashboards, focused on the KPIs people used</div></div>
-    <div class="card stat"><div class="v"><span class="num" data-to="70">70</span>%</div><div class="l">Faster dashboard refresh</div></div>
-    <div class="card stat"><div class="v"><span class="num" data-to="15">15</span>+</div><div class="l">Batch and streaming Airflow pipelines</div></div>
+    <div class="card stat"><div class="v">&lt;<span class="num" data-to="30">30</span> min</div><div class="l">To check financial records, down from weeks of manual work</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="40">40</span>%</div><div class="l">Lower monthly data warehouse costs</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="60">60</span>%</div><div class="l">Fewer dashboards, keeping only the numbers people really used</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="70">70</span>%</div><div class="l">Faster dashboard updates</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="15">15</span>+</div><div class="l">Automated data pipelines built with Airflow</div></div>
   </div>
 </section>
 
 <section id="story">
   <span class="kick">Chapter 01 · The craft</span>
   <h2>From dusty data to something that shines</h2>
-  <p class="sub">My career, told as one dataset's journey. Like restoring an antique: the value is already there, buried under dust. Scroll to watch it change.</p>
+  <p class="sub">My career, told as the journey of one dataset. Like an old antique, raw data has real value hidden under the dust. Scroll down to watch it change.</p>
   <div class="story">
     <div class="viz" id="viz">
-      <svg id="sv" viewBox="0 0 400 400" role="img" aria-label="Dusty data points start flowing through pipelines, get cleaned of red anomalies, form a star schema, then snowflaked dimensions, become dashboards, a shining bar chart and finally a neural network">
+      <svg id="sv" viewBox="0 0 400 400" role="img" aria-label="Dusty data points start flowing through pipelines, get cleaned of red bad records, form a star schema, then a snowflake schema, become dashboards, a shining bar chart and finally a neural network">
         <g id="links"></g><g id="dots"></g><g id="sparks" fill="#f2c14e"></g>
       </svg>
       <div class="stage" id="stage">Raw</div>
@@ -248,29 +248,29 @@ section[id]{scroll-margin-top:3.5rem}
     </div>
     <div class="steps">
       <div class="step"><span class="n">01 · Raw</span><h3>It all starts as dust</h3>
-        <p>Every dataset arrives the same way: from files, APIs, webhooks and operational databases, <b>late, duplicated and inconsistent</b>. I first learned to read that dust analysing market trends and campaign results.</p>
-        <span class="where">Where it began: 2020</span></div>
+        <p>Data comes from many places: files, apps, websites and databases. It often arrives <b>late, repeated and messy</b>. I started my career making sense of data like this, studying market trends and marketing results.</p>
+        <span class="where">Started: 2020</span></div>
       <div class="step"><span class="n">02 · Flowing</span><h3>First, get it moving</h3>
-        <p>Containerized ingestion catches every source, and <b>batch and streaming pipelines orchestrated in Apache Airflow</b>, with sensors, retries, SLAs and backfills, carry it reliably into the cloud warehouse every day.</p>
+        <p>First, I collect the data from every source. Then <b>automated pipelines built with Apache Airflow</b> move it into one central cloud warehouse, on time, every day. If a step fails, it tries again by itself.</p>
         <span class="where">Docker · Airflow · streaming</span></div>
-      <div class="step"><span class="n">03 · Cleaned</span><h3>Then, find the cracks</h3>
-        <p>The red dots are the problems: duplicates, anomalies, records that don't reconcile. Validation checks, anomaly detection, data-quality assertions and reconciliation controls catch them. <b>PII masking</b> and access control protect what remains.</p>
-        <span class="where">Data quality and governance</span></div>
+      <div class="step"><span class="n">03 · Cleaned</span><h3>Then, find the problems</h3>
+        <p>The red dots are bad records: copies, strange values and numbers that don't match. <b>Automatic checks</b> find them before anyone uses the data. I also hide personal information and control who can see what.</p>
+        <span class="where">Data quality and privacy</span></div>
       <div class="step"><span class="n">04 · Star schema</span><h3>Give it a shape</h3>
-        <p><b>Kimball dimensional modelling</b>: facts at the centre, dimensions around them. SCD Type 2 and snapshot history tables keep every change, across raw, clean and business-ready layers.</p>
-        <span class="where">Dimensional modelling</span></div>
-      <div class="step"><span class="n">05 · Snowflaked dimensions</span><h3>Let the structure branch like ice</h3>
-        <p>When hierarchies run deep, dimensions normalize into <b>snowflake branches</b>, each arm splitting into finer sub-dimensions. Star for speed, snowflake for structure, chosen per data mart in a warehouse of <b>thousands of tables</b>.</p>
+        <p>Next, I organize the data as a <b>star schema</b> (Kimball modelling). Events, like payments, sit in the middle. Details, like customers and dates, sit around them. History tables keep track of every change over time.</p>
+        <span class="where">Data modelling</span></div>
+      <div class="step"><span class="n">05 · Snowflake schema</span><h3>Let it branch like a snowflake</h3>
+        <p>Some details have many levels, like country, city and branch. For these, I split one table into smaller linked tables, like the arms of a <b>snowflake</b>. I choose the star or the snowflake shape for each case, in a warehouse with <b>thousands of tables</b>.</p>
         <span class="where">Warehouse design</span></div>
-      <div class="step"><span class="n">06 · Dashboards</span><h3>Make it readable</h3>
-        <p>For enterprise banking clients I cut dashboards by <b>60%</b> down to the KPIs people actually used and made refreshes <b>70% faster</b>. I also led a move from Tableau to Power BI and standardized KPI definitions across teams.</p>
-        <span class="where">BI and KPI design</span></div>
+      <div class="step"><span class="n">06 · Dashboards</span><h3>Make it easy to read</h3>
+        <p>For large banking clients, I cut the number of dashboards by <b>60%</b>, keeping only the numbers people really used, and made them <b>70% faster</b> to update. I also moved a company's reports from Tableau to Power BI, and made sure every team measured things the same way.</p>
+        <span class="where">Dashboards and reports</span></div>
       <div class="step"><span class="n">07 · Shining</span><h3>Now it shines</h3>
-        <p>A layered SQL pipeline turned a <b>multi-week</b> manual reconciliation into <b>under 30 minutes</b>, every day. Query optimization, partitioning and clustering cut warehouse costs by <b>40%</b>.</p>
-        <span class="where">Analytics engineering, today</span></div>
+        <p>I built a SQL pipeline that checks financial records automatically. Work that took <b>weeks</b> by hand now takes <b>under 30 minutes</b>, every day. By making queries faster and smarter, I also cut warehouse costs by <b>40%</b>.</p>
+        <span class="where">My work today</span></div>
       <div class="step"><span class="n">08 · Learning</span><h3>Then it powers machine learning</h3>
-        <p>Clean, trusted data is what machine learning models learn from. I prepare the <b>feature and training datasets</b> that data scientists use to build them. And I keep learning too: I'm currently studying <b>AWS data engineering</b> (Glue and Redshift).</p>
-        <span class="where">What's next</span></div>
+        <p>Clean, trusted data is what machine learning models learn from. I prepare the <b>feature and training datasets</b> that data scientists use to build them.</p>
+        <span class="where">Machine learning</span></div>
     </div>
   </div>
 </section>
@@ -278,35 +278,35 @@ section[id]{scroll-margin-top:3.5rem}
 <section id="experience">
   <span class="kick reveal">Chapter 02 · The journey</span>
   <h2 class="reveal">Experience</h2>
-  <p class="sub reveal">Nearly 7 years across fintech, enterprise banking analytics and edtech.</p>
+  <p class="sub reveal">Nearly 7 years in fintech, banking and online education.</p>
   <div class="tl"><div class="fill"></div>
 
     <article class="card job reveal" style="--c:var(--s1)">
       <header><div><h3>Senior Analytical Engineer<span class="badge">Current</span></h3><div class="meta"><span class="co">Money Fellows</span> · Fintech · Cairo, Egypt</div></div>
       <div class="when" data-from="2025-07">Jul 2025 – Present</div></header>
-      <div class="kpis"><div class="kpi"><b>&lt;30 min</b><span>reconciliation, from multi-week</span></div><div class="kpi"><b>−40%</b><span>warehouse cost</span></div><div class="kpi"><b>15+</b><span>Airflow pipelines</span></div></div>
+      <div class="kpis"><div class="kpi"><b>&lt;30 min</b><span>to check finances, down from weeks</span></div><div class="kpi"><b>−40%</b><span>warehouse cost</span></div><div class="kpi"><b>15+</b><span>Airflow pipelines</span></div></div>
       <ul>
-        <li>Built a layered SQL pipeline that automates financial reconciliation and reporting, reconciling to source and aligning with month-end close, and cutting a multi-week manual process to under 30 minutes on a daily schedule.</li>
-        <li>Designed Kimball-style dimensional models in Dataform (fact and dimension tables, SCD Type 2 and snapshot history tables) across raw, clean, and business-ready layers, delivering daily and monthly data marts for Finance, Product, and Operations.</li>
-        <li>Engineered 15+ batch and streaming pipelines with Apache Airflow DAGs (dependencies, sensors, retries, SLAs, backfills) and Pub/Sub into an enterprise cloud data warehouse.</li>
-        <li>Prepared feature and training datasets for data science and ML models.</li>
-        <li>Embedded data-quality assertions, reconciliation controls, and alerting into pipelines; applied PII masking and access controls and maintained data dictionaries and lineage documentation.</li>
-        <li>Reduced monthly warehouse costs by 40% through SQL query optimization, partitioning, and clustering.</li>
-        <li>Designed and deployed a containerized, serverless ingestion layer (Docker, Cloud Run) capturing data from file stores, REST APIs, webhooks and databases, staged in cloud storage and released through Git-based CI/CD.</li>
-        <li>Mentored and onboarded teammates on the data platform, data modelling, and pipeline practices.</li>
+        <li>Built a SQL pipeline that checks financial records against their sources and creates the reports automatically, in line with month-end close. Weeks of manual work now take under 30 minutes, every day.</li>
+        <li>Designed Kimball data models in Dataform (fact tables, dimension tables and SCD Type 2 history tables) in raw, clean and business-ready layers. They feed daily and monthly data marts for the Finance, Product and Operations teams.</li>
+        <li>Built 15+ data pipelines with Apache Airflow and Pub/Sub, for both scheduled (batch) and real-time (streaming) data. They handle task order, retries, alerts and reruns of past days.</li>
+        <li>Prepared the datasets that data scientists use to train machine learning models.</li>
+        <li>Added automatic data-quality checks and alerts to the pipelines. Protected personal data with masking and access rules, and documented what each table means and where its data comes from.</li>
+        <li>Cut monthly warehouse costs by 40% by making SQL queries faster and organizing tables with partitioning and clustering.</li>
+        <li>Built a system that collects data from files, APIs, webhooks and databases into cloud storage. It runs on Docker and Cloud Run, and changes are released through Git-based CI/CD.</li>
+        <li>Trained and supported teammates on the data platform, data modelling and pipelines.</li>
       </ul>
       <div class="chips"><span>BigQuery</span><span>Dataform</span><span>Apache Airflow</span><span>Pub/Sub</span><span>Cloud Run</span><span>Docker</span><span>Cloud Storage</span><span>CI/CD</span><span>SCD Type 2</span></div>
     </article>
 
     <article class="card job reveal" style="--c:var(--s3)">
-      <header><div><h3>Senior BI Analyst</h3><div class="meta"><span class="co">Knowledge Net</span> · Enterprise banking clients · Cairo, Egypt</div></div>
+      <header><div><h3>Senior BI Analyst</h3><div class="meta"><span class="co">Knowledge Net</span> · Banking clients · Cairo, Egypt</div></div>
       <div class="when" data-from="2024-07" data-to="2025-06">Jul 2024 – Jun 2025</div></header>
-      <div class="kpis"><div class="kpi"><b>−60%</b><span>dashboard count</span></div><div class="kpi"><b>−70%</b><span>dashboard refresh time</span></div></div>
+      <div class="kpis"><div class="kpi"><b>−60%</b><span>dashboard count</span></div><div class="kpi"><b>−70%</b><span>dashboard update time</span></div></div>
       <ul>
-        <li>Delivered SQL- and DAX-driven KPI analytics and Power BI reporting for two enterprise banking clients, reducing dashboard count by 60% by aligning delivery with the KPIs stakeholders actually used.</li>
-        <li>Improved dashboard refresh performance by 70% by optimizing data models and choosing between DirectQuery and Import modes based on usage patterns.</li>
-        <li>Built automated SQL and Python ETL pipelines extracting data from business tools via API integrations into an on-premises data warehouse, keeping KPI tracking continuously up to date.</li>
-        <li>Built a utilization and productivity analytics system using SQL and DAX in Power BI, giving leadership the evidence to inform HR and hiring decisions.</li>
+        <li>Built Power BI reports and KPI analysis with SQL and DAX for two large banking clients. Cut the number of dashboards by 60% by keeping only the ones people really used.</li>
+        <li>Made dashboards 70% faster to update by improving the data models and choosing the right connection mode (DirectQuery or Import) for each one.</li>
+        <li>Built automated SQL and Python pipelines that pull data from business tools through APIs into a company data warehouse, so KPIs are always up to date.</li>
+        <li>Built a Power BI report, using SQL and DAX, that tracks team workload and productivity, helping leaders make hiring decisions.</li>
       </ul>
       <div class="chips"><span>Power BI</span><span>DAX</span><span>SQL</span><span>Python</span><span>API integrations</span><span>ETL</span></div>
     </article>
@@ -316,11 +316,11 @@ section[id]{scroll-margin-top:3.5rem}
       <div class="when" data-from="2022-11" data-to="2024-07">Nov 2022 – Jul 2024</div></header>
       <div class="kpis"><div class="kpi"><b>270+</b><span>SQL and Python analyses</span></div><div class="kpi"><b>Tableau → Power BI</b><span>BI platform migration</span></div></div>
       <ul>
-        <li>Delivered 270+ advanced SQL and Python analyses supporting daily decisions across Finance, Operations, Marketing, and Customer Happiness.</li>
-        <li>Quantified the impact of individual marketing campaigns through SQL- and Python-based performance analysis, informing marketing decisions.</li>
-        <li>Strengthened data reliability with SQL validation checks, cleansing routines, and anomaly detection.</li>
-        <li>Defined and standardized KPI models for consistent metrics across business units, and automated API ingestion to remove manual data pulls.</li>
-        <li>Migrated the company's reporting dashboards from Tableau to Power BI, consolidating BI on a single platform.</li>
+        <li>Delivered 270+ SQL and Python analyses that helped the Finance, Operations, Marketing and Customer Happiness teams make daily decisions.</li>
+        <li>Measured how well each marketing campaign worked, using SQL and Python, to guide marketing decisions.</li>
+        <li>Made data more reliable with SQL checks, cleaning steps and detection of unusual values.</li>
+        <li>Created standard KPI definitions so every team measured things the same way, and automated data collection from APIs to replace manual work.</li>
+        <li>Moved the company's dashboards from Tableau to Power BI, so all reports live in one tool.</li>
       </ul>
       <div class="chips"><span>SQL</span><span>Python</span><span>pandas</span><span>Power BI</span><span>Tableau</span><span>Anomaly detection</span><span>API integrations</span></div>
     </article>
@@ -329,10 +329,10 @@ section[id]{scroll-margin-top:3.5rem}
       <header><div><h3>Data &amp; BI Analyst</h3><div class="meta"><span class="co">Gammal Tech</span> · Edtech · Alexandria, Egypt</div></div>
       <div class="when" data-from="2020-02" data-to="2022-08">Feb 2020 – Aug 2022</div></header>
       <ul>
-        <li>Applied AWS, SQL, and Python to analyze market trends and measure marketing-campaign impact in partnership with the marketing team.</li>
-        <li>Built and maintained Tableau dashboards tracking campaign performance, platform usage, and student engagement for marketing, product, and operations teams.</li>
-        <li>Analyzed job-market demand to advise the commercial team on which training programs to offer, aligning the course portfolio with in-demand skills.</li>
-        <li>Performed SQL and Python analytics on platform and student data to support product and operations decisions.</li>
+        <li>Used AWS, SQL and Python to study market trends and measure marketing results, working with the marketing team.</li>
+        <li>Built Tableau dashboards that track campaigns, platform use and student activity for the marketing, product and operations teams.</li>
+        <li>Studied job-market demand to help the sales team choose which courses to offer, based on the skills employers wanted.</li>
+        <li>Analyzed platform and student data with SQL and Python to support product and operations decisions.</li>
       </ul>
       <div class="chips"><span>AWS</span><span>SQL</span><span>Python</span><span>Tableau</span><span>Market analysis</span></div>
     </article>
@@ -356,7 +356,7 @@ section[id]{scroll-margin-top:3.5rem}
 <section class="reveal" id="education">
   <span class="kick">Chapter 04 · The apprenticeship</span>
   <h2>Education and certifications</h2>
-  <p class="sub">Always learning, currently deepening AWS data engineering.</p>
+  <p class="sub">I keep learning. Right now I'm studying AWS data engineering.</p>
   <div class="edu">
     <div class="card degree"><span class="yr">2015 – 2019</span><b>B.Sc. in Computer Science &amp; Information Systems</b><div class="meta">Arab Academy for Science, Technology and Maritime Transport · Alexandria, Egypt</div><div class="meta">Coursework: Data Warehousing, Big Data Analysis, Data Science, Statistical Methods, Machine Learning</div></div>
     <div class="card"><span class="yr">Now</span><b>AWS Data Engineer – Associate</b><div class="meta">S3, Glue, Redshift, data pipelines on AWS</div><span class="wip">In progress</span></div>
@@ -374,14 +374,14 @@ section[id]{scroll-margin-top:3.5rem}
 <section class="reveal" id="projects">
   <span class="kick">Chapter 05 · Early works</span>
   <h2>Learning projects</h2>
-  <p class="sub">Production work lives in private company repositories. These are from my Udacity nanodegrees and earlier study.</p>
+  <p class="sub">My work code belongs to the companies I work for, so it stays private. These projects are from my Udacity courses and earlier study.</p>
   <div class="projects">
     <a class="card project" href="https://github.com/MohammadElsayedFahmy/Data-Modeling-With-PostgreSQL"><span class="tag">Data engineering</span><b>Data modeling with PostgreSQL</b><span>Star schema and Python ETL pipeline.</span></a>
-    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Data-Modeling-With-Apache-Cassandra"><span class="tag">Data engineering</span><b>Data modeling with Apache Cassandra</b><span>Query-driven table design.</span></a>
+    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Data-Modeling-With-Apache-Cassandra"><span class="tag">Data engineering</span><b>Data modeling with Apache Cassandra</b><span>Designing tables around the questions people ask.</span></a>
     <a class="card project" href="https://github.com/MohammadElsayedFahmy/Wuzzaf_EDA"><span class="tag">Analysis</span><b>Egyptian job market analysis</b><span>Exploratory analysis of Wuzzaf job data.</span></a>
-    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Predicting-Uber-Trip-Price"><span class="tag">Machine learning</span><b>Uber trip price prediction</b><span>Feature engineering and regression models.</span></a>
+    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Predicting-Uber-Trip-Price"><span class="tag">Machine learning</span><b>Uber trip price prediction</b><span>Predicting trip prices with machine learning.</span></a>
     <a class="card project" href="https://github.com/MohammadElsayedFahmy/Landmark-Classification-Tagging-for-Social-Media"><span class="tag">Deep learning</span><b>Landmark classification</b><span>CNN image classifier in PyTorch.</span></a>
-    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Word-Frequency-in-Classic-Novels"><span class="tag">NLP</span><b>Word frequency in classic novels</b><span>Web scraping and NLP.</span></a>
+    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Word-Frequency-in-Classic-Novels"><span class="tag">NLP</span><b>Word frequency in classic novels</b><span>Collecting text from the web and analyzing the words.</span></a>
   </div>
 </section>
 
@@ -389,7 +389,7 @@ section[id]{scroll-margin-top:3.5rem}
 
 <section class="wrap cta reveal" id="contact">
   <h2>Let's talk data</h2>
-  <p class="sub">Open to conversations about analytics engineering and data platform roles.</p>
+  <p class="sub">Happy to talk about analytics engineering and data work.</p>
   <nav class="links"><a class="primary" href="mailto:mohammadelsayedfahmy@gmail.com">Email me</a><a href="https://www.linkedin.com/in/mohammadfahmy/">LinkedIn</a></nav>
 </section>
 
@@ -443,7 +443,7 @@ addEventListener('scroll', onScroll, {passive: true}); onScroll();
 // Story: one dataset's journey, scrubbed by scroll (8 shapes, see the .step texts)
 (() => {
   const NS = 'http://www.w3.org/2000/svg', N = 64, viz = $('#viz'), steps = [...document.querySelectorAll('.step')], K = steps.length - 1;
-  const names = ['Raw', 'Flowing', 'Cleaned', 'Star schema', 'Snowflaked dimensions', 'Dashboards', 'Shining', 'Learning'];
+  const names = ['Raw', 'Flowing', 'Cleaned', 'Star schema', 'Snowflake schema', 'Dashboards', 'Shining', 'Learning'];
   const hex = h => { h = h.trim().replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
   const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return parent.appendChild(e); };
@@ -551,7 +551,7 @@ addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
 // Typing effect on the role line
 if (!reduce) {
-  const el = $('#typed'), lines = ['Senior Analytical Engineer @ Money Fellows', 'Kimball models · Airflow · BigQuery', 'Data quality and reconciliation'];
+  const el = $('#typed'), lines = ['Senior Analytical Engineer @ Money Fellows', 'Data models · Airflow · BigQuery', 'Clean data you can trust'];
   let i = 0, j = lines[0].length, del = true;
   setTimeout(function tick() {
     const s = lines[i]; j += del ? -1 : 1; el.textContent = s.slice(0, j);
