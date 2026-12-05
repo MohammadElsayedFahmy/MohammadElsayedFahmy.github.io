@@ -6,48 +6,317 @@
 <title>Mohammad Fahmy · Senior Analytical Engineer</title>
 <meta name="description" content="Senior Analytical Engineer in Cairo: Kimball data models, Airflow pipelines, BigQuery and data quality.">
 <style>
-:root{color-scheme:light dark}
-body{font:1.05rem/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:3rem 1rem}
-h1{margin:0;line-height:1.2}
-h2{margin-top:2.5rem}
-li{margin-bottom:.6rem}
-nav a{margin-right:1rem;white-space:nowrap}
+:root{
+  color-scheme:dark;
+  --bg:#0d1117;--card:#161b22;--line:#30363d;
+  --text:#e6edf3;--muted:#9da7b3;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;
+  --glow:rgba(51,140,237,.18);
+}
+@media (prefers-color-scheme:light){:root{
+  color-scheme:light;
+  --bg:#ffffff;--card:#f6f8fa;--line:#d0d7de;
+  --text:#1f2328;--muted:#59636e;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;
+  --glow:rgba(37,125,224,.12);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:1.02rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--s1);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+section{padding:3.5rem 0}
+h2{font-size:1.5rem;margin:0 0 .4rem}
+.sub{color:var(--muted);margin:0 0 1.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:6rem 0 4.5rem;border-bottom:1px solid var(--line)}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.1;margin:0 0 .6rem;
+  background:linear-gradient(90deg,var(--text),var(--s1) 60%,var(--s3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:1.2rem;font-weight:600;margin:0 0 1rem}
+.role .cursor{display:inline-block;width:2px;height:1.1em;background:var(--s1);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{max-width:40rem;color:var(--muted);margin:0 0 1.6rem}
+.links{display:flex;flex-wrap:wrap;gap:.6rem}
+.links a{border:1px solid var(--line);background:var(--card);padding:.45rem .95rem;border-radius:999px;color:var(--text);transition:border-color .2s,transform .2s}
+.links a:hover{border-color:var(--s1);transform:translateY(-2px);text-decoration:none}
+
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
+.stat{padding:1.2rem 1.1rem;transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-4px);border-color:var(--s1)}
+.stat .v{font-size:2.1rem;font-weight:650;line-height:1.1}
+.stat .l{color:var(--muted);font-size:.92rem;margin-top:.35rem}
+
+/* pipeline */
+.pipe{display:flex;align-items:stretch;gap:0}
+.stage{flex:1;padding:1rem;min-width:0;transition:border-color .25s,box-shadow .25s}
+.stage:hover{border-color:var(--s1);box-shadow:0 0 0 4px var(--glow)}
+.stage b{display:block;margin-bottom:.3rem}
+.stage span{color:var(--muted);font-size:.88rem}
+.flow{position:relative;flex:0 0 2.2rem;align-self:center;height:2px;background:var(--line)}
+.flow::after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--s1);box-shadow:0 0 8px var(--s1);animation:flow 1.6s linear infinite}
+.flow:nth-of-type(4)::after{animation-delay:.4s}.flow:nth-of-type(6)::after{animation-delay:.8s}.flow:nth-of-type(8)::after{animation-delay:1.2s}
+@keyframes flow{from{left:0}to{left:calc(100% - 8px)}}
+.layers{display:flex;gap:.3rem;margin-top:.5rem}
+.layers i{flex:1;font-style:normal;font-size:.72rem;text-align:center;padding:.15rem 0;border-radius:4px;background:var(--glow);color:var(--text)}
+@media (max-width:760px){
+  .pipe{flex-direction:column}
+  .flow{flex-basis:1.8rem;width:2px;height:auto;align-self:center}
+  .flow::after{left:-3px;top:0;animation-name:flowv}
+  @keyframes flowv{from{top:0}to{top:calc(100% - 8px)}}
+}
+
+/* charts */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:860px){.charts{grid-template-columns:1fr}}
+.chart{padding:1.3rem 1.3rem 1rem}
+.chart h3{margin:0;font-size:1.05rem}
+.chart .sub{margin:.1rem 0 1.2rem;font-size:.9rem}
+.row{display:grid;grid-template-columns:9.5rem 1fr;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.row .lab{font-size:.88rem;color:var(--muted);line-height:1.3}
+.track{position:relative;height:22px}
+.bar{position:absolute;top:0;bottom:0;border-radius:0 4px 4px 0;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);cursor:default;outline-offset:2px}
+.bar.tl{border-radius:4px}
+.bar:hover,.bar:focus-visible{filter:brightness(1.15)}
+.val{position:absolute;top:50%;transform:translateY(-50%);font-size:.85rem;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .4s 1s}
+.in .val{opacity:1}
+.axis{display:grid;grid-template-columns:9.5rem 1fr;gap:.7rem;font-size:.75rem;color:var(--muted)}
+.ticks{position:relative;height:1.2rem;border-top:1px solid var(--line)}
+.ticks span{position:absolute;transform:translateX(-50%);top:.2rem}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.82rem;color:var(--muted);margin:-.4rem 0 1rem}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.35rem;vertical-align:-1px}
+details{margin-top:.6rem;font-size:.85rem;color:var(--muted)}
+summary{cursor:pointer}
+table{border-collapse:collapse;margin-top:.5rem;width:100%}
+td,th{text-align:left;padding:.25rem .5rem;border-bottom:1px solid var(--line)}
+#tip{position:fixed;z-index:10;pointer-events:none;background:var(--card);border:1px solid var(--line);color:var(--text);padding:.45rem .7rem;border-radius:8px;font-size:.85rem;max-width:16rem;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .15s}
+
+/* skills & projects */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.skills .card{padding:1.1rem}
+.skills h3{margin:0 0 .6rem;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips span{font-size:.8rem;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line);transition:border-color .2s,color .2s}
+.chips span:hover{border-color:var(--s1);color:var(--s1)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.project{display:block;padding:1.1rem;color:var(--text);transition:transform .25s,border-color .25s}
+.project:hover{transform:translateY(-4px);border-color:var(--s1);text-decoration:none}
+.project b{display:block;margin-bottom:.25rem}
+.project span{color:var(--muted);font-size:.88rem}
+.tag{display:inline-block;font-size:.72rem;color:var(--muted);margin-bottom:.4rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.9rem}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero svg.bg circle{display:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<header>
-<h1>Mohammad Fahmy</h1>
-<p><strong>Senior Analytical Engineer @ Money Fellows (fintech) · Cairo, Egypt</strong></p>
-<p>Nearly 7 years in data. I design Kimball dimensional models and daily and monthly data marts on a 3,000+ table cloud data warehouse, orchestrated with Apache Airflow and protected by automated data-quality and reconciliation controls.</p>
-<nav>
-<a href="https://github.com/MohammadElsayedFahmy">GitHub</a>
-<a href="https://www.linkedin.com/in/mohammadfahmy/">LinkedIn</a>
-<a href="https://www.kaggle.com/mohammadelsayedfahmy">Kaggle</a>
-<a href="mailto:mohammadelsayedfahmy@gmail.com">Email</a>
-</nav>
+
+<header class="hero">
+  <svg class="bg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--s1)" stop-opacity="0"/><stop offset=".5" stop-color="var(--s1)" stop-opacity=".5"/><stop offset="1" stop-color="var(--s3)" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#g)" stroke-width="1.5">
+      <path id="p1" d="M-50 120 C300 40 500 220 800 140 S1100 60 1250 130"/>
+      <path id="p2" d="M-50 260 C250 340 550 180 850 270 S1100 330 1250 250"/>
+      <path id="p3" d="M-50 400 C350 330 600 470 900 390 S1150 360 1250 420"/>
+    </g>
+    <g fill="var(--s1)">
+      <circle r="3"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+      <circle r="3" fill="var(--s3)"><animateMotion dur="9s" begin="-4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+      <circle r="3"><animateMotion dur="11s" begin="-2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+      <circle r="3" fill="var(--s3)"><animateMotion dur="11s" begin="-7s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+      <circle r="3"><animateMotion dur="13s" begin="-5s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+      <circle r="3" fill="var(--s3)"><animateMotion dur="13s" begin="-10s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+    </g>
+  </svg>
+  <div class="wrap">
+    <h1>Mohammad Fahmy</h1>
+    <p class="role"><span id="typed">Senior Analytical Engineer @ Money Fellows</span><span class="cursor" aria-hidden="true"></span></p>
+    <p class="lead">Nearly 7 years in data. I design Kimball dimensional models and daily and monthly data marts on a 3,000+ table cloud data warehouse, orchestrated with Apache Airflow and protected by automated data-quality and reconciliation controls. Based in Cairo, Egypt.</p>
+    <nav class="links">
+      <a href="https://github.com/MohammadElsayedFahmy">GitHub</a>
+      <a href="https://www.linkedin.com/in/mohammadfahmy/">LinkedIn</a>
+      <a href="https://www.kaggle.com/mohammadelsayedfahmy">Kaggle</a>
+      <a href="mailto:mohammadelsayedfahmy@gmail.com">Email</a>
+    </nav>
+  </div>
 </header>
-<main>
-<h2>Highlights</h2>
-<ul>
-<li>Built a nine-layer SQL pipeline that cut a multi-week financial reconciliation to under 30 minutes, aligned with Finance month-end close.</li>
-<li>Reduced warehouse costs by 40% through SQL optimization, partitioning and clustering.</li>
-<li>Engineered 15+ batch and streaming pipelines (Airflow, Pub/Sub) ingesting 20–30 GB per day into BigQuery.</li>
-<li>Delivered feature and training datasets for data science and ML models.</li>
-</ul>
-<h2>Skills</h2>
-<p>SQL (BigQuery, SQL Server, MySQL) · Kimball modelling, SCD Type 2 · Apache Airflow · Dataform · Pub/Sub · Docker · CI/CD · Google Cloud · AWS (S3, Glue, Redshift) · Python, pandas · Power BI, Tableau, Metabase</p>
-<p>Production work lives in private company repositories. The projects below are from my Udacity nanodegrees and earlier study.</p>
-<h2>Data engineering</h2>
-<ul>
-<li><a href="https://github.com/MohammadElsayedFahmy/Data-Modeling-With-PostgreSQL">Data modeling with PostgreSQL</a>: star schema and Python ETL pipeline.</li>
-<li><a href="https://github.com/MohammadElsayedFahmy/Data-Modeling-With-Apache-Cassandra">Data modeling with Apache Cassandra</a>: query-driven table design.</li>
-</ul>
-<h2>Analysis and machine learning</h2>
-<ul>
-<li><a href="https://github.com/MohammadElsayedFahmy/Wuzzaf_EDA">Egyptian job market analysis</a>: exploratory analysis of Wuzzaf job data.</li>
-<li><a href="https://github.com/MohammadElsayedFahmy/Predicting-Uber-Trip-Price">Uber trip price prediction</a>: feature engineering and regression models.</li>
-<li><a href="https://github.com/MohammadElsayedFahmy/Word-Frequency-in-Classic-Novels">Word frequency in classic novels</a>: web scraping and NLP.</li>
-</ul>
+
+<main class="wrap">
+
+<section class="reveal">
+  <h2>Impact</h2>
+  <p class="sub">Results from production work in fintech and enterprise banking analytics.</p>
+  <div class="stats">
+    <div class="card stat"><div class="v">&lt;<span class="num" data-to="30">30</span> min</div><div class="l">Financial reconciliation, down from a multi-week manual process</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="40">40</span>%</div><div class="l">Lower monthly warehouse costs</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="3000" data-sep>3,000</span>+</div><div class="l">Tables in the warehouse I model on</div></div>
+    <div class="card stat"><div class="v">20–<span class="num" data-to="30">30</span> GB</div><div class="l">Ingested per day by my pipelines</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="15">15</span>+</div><div class="l">Batch and streaming Airflow pipelines</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="270">270</span>+</div><div class="l">SQL and Python analyses delivered</div></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>How I build</h2>
+  <p class="sub">The shape of the data platform I work on, from source systems to dashboards and ML.</p>
+  <div class="pipe">
+    <div class="card stage"><b>Sources</b><span>REST APIs, SharePoint, Meta webhooks, databases</span></div>
+    <div class="flow"></div>
+    <div class="card stage"><b>Ingestion</b><span>Docker on Cloud Run, Pub/Sub, Cloud Storage</span></div>
+    <div class="flow"></div>
+    <div class="card stage"><b>Orchestration</b><span>Airflow DAGs with sensors, retries, SLAs and backfills</span></div>
+    <div class="flow"></div>
+    <div class="card stage"><b>Warehouse</b><span>BigQuery and Dataform, Kimball models, SCD Type 2</span>
+      <div class="layers"><i>raw</i><i>clean</i><i>mart</i></div></div>
+    <div class="flow"></div>
+    <div class="card stage"><b>Consumers</b><span>Power BI, Metabase, ML feature datasets</span></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>By the numbers</h2>
+  <p class="sub">Hover or tab to a bar for details.</p>
+  <div class="charts">
+    <div class="card chart" id="impact">
+      <h3>Reductions delivered</h3>
+      <p class="sub">Percent reduction from before to after</p>
+      <div id="impactRows"></div>
+      <div class="axis"><span></span><div class="ticks"><span style="left:0">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div></div>
+      <details><summary>View as table</summary><table id="impactTable"><tr><th>Metric</th><th>Reduction</th><th>Where</th></tr></table></details>
+    </div>
+    <div class="card chart" id="career">
+      <h3>Career timeline</h3>
+      <p class="sub">Roles from 2020 to today</p>
+      <div class="legend" id="legend"></div>
+      <div id="careerRows"></div>
+      <div class="axis"><span></span><div class="ticks" id="years"></div></div>
+      <details><summary>View as table</summary><table id="careerTable"><tr><th>Role</th><th>Company</th><th>Dates</th></tr></table></details>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Skills</h2>
+  <p class="sub">The tools I use day to day.</p>
+  <div class="skills">
+    <div class="card"><h3>SQL and modelling</h3><div class="chips"><span>BigQuery</span><span>SQL Server</span><span>MySQL</span><span>Query optimization</span><span>Kimball</span><span>Star schema</span><span>SCD Type 2</span><span>Data marts</span></div></div>
+    <div class="card"><h3>Data engineering</h3><div class="chips"><span>Apache Airflow</span><span>Dataform</span><span>ETL/ELT</span><span>Pub/Sub</span><span>Streaming</span><span>API integrations</span><span>Docker</span><span>CI/CD</span></div></div>
+    <div class="card"><h3>Cloud</h3><div class="chips"><span>BigQuery</span><span>Cloud Run</span><span>Cloud Storage</span><span>AWS S3</span><span>AWS Glue</span><span>Redshift (in training)</span></div></div>
+    <div class="card"><h3>Quality and governance</h3><div class="chips"><span>Data-quality assertions</span><span>Reconciliation</span><span>PII masking</span><span>Access control</span><span>Lineage</span><span>Data dictionaries</span></div></div>
+    <div class="card"><h3>Python and ML</h3><div class="chips"><span>pandas</span><span>scikit-learn</span><span>PyTorch</span><span>Anomaly detection</span><span>Feature datasets</span><span>Statistics</span></div></div>
+    <div class="card"><h3>BI</h3><div class="chips"><span>Power BI</span><span>DAX</span><span>Tableau</span><span>Metabase</span></div></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Learning projects</h2>
+  <p class="sub">Production work lives in private company repositories. These are from my Udacity nanodegrees and earlier study.</p>
+  <div class="projects">
+    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Data-Modeling-With-PostgreSQL"><span class="tag">Data engineering</span><b>Data modeling with PostgreSQL</b><span>Star schema and Python ETL pipeline.</span></a>
+    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Data-Modeling-With-Apache-Cassandra"><span class="tag">Data engineering</span><b>Data modeling with Apache Cassandra</b><span>Query-driven table design.</span></a>
+    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Wuzzaf_EDA"><span class="tag">Analysis</span><b>Egyptian job market analysis</b><span>Exploratory analysis of Wuzzaf job data.</span></a>
+    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Predicting-Uber-Trip-Price"><span class="tag">Machine learning</span><b>Uber trip price prediction</b><span>Feature engineering and regression models.</span></a>
+    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Landmark-Classification-Tagging-for-Social-Media"><span class="tag">Deep learning</span><b>Landmark classification</b><span>CNN image classifier in PyTorch.</span></a>
+    <a class="card project" href="https://github.com/MohammadElsayedFahmy/Word-Frequency-in-Classic-Novels"><span class="tag">NLP</span><b>Word frequency in classic novels</b><span>Web scraping and NLP.</span></a>
+  </div>
+</section>
+
 </main>
+
+<footer><div class="wrap">Mohammad Fahmy · Cairo, Egypt · <a href="https://github.com/MohammadElsayedFahmy">GitHub</a> · <a href="https://www.linkedin.com/in/mohammadfahmy/">LinkedIn</a></div></footer>
+
+<div id="tip" role="tooltip"></div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+// Charts data (all figures from the resume)
+const impact = [
+  {m:'Warehouse cost', v:40, where:'Money Fellows', d:'SQL optimization, partitioning and clustering'},
+  {m:'Dashboard count', v:60, where:'Knowledge Net', d:'Aligned delivery with the KPIs stakeholders used'},
+  {m:'Dashboard refresh time', v:70, where:'Knowledge Net', d:'Optimized data models, DirectQuery vs Import'},
+];
+const colors = {'Gammal Tech':'var(--s2)','Money Fellows':'var(--s1)','Knowledge Net':'var(--s3)'};
+const roles = [
+  {r:'Data & BI Analyst', c:'Gammal Tech', s:2020+1/12, e:2022+7/12, d:'Feb 2020 – Aug 2022'},
+  {r:'Data & BI Analyst', c:'Money Fellows', s:2022+10/12, e:2024+6/12, d:'Nov 2022 – Jul 2024'},
+  {r:'Senior BI Analyst', c:'Knowledge Net', s:2024+6/12, e:2025+5/12, d:'Jul 2024 – Jun 2025'},
+  {r:'Senior Analytical Engineer', c:'Money Fellows', s:2025+6/12, e:2026+11/12, d:'Jul 2025 – present'},
+];
+const Y0 = 2020, Y1 = 2027, pct = y => (y - Y0) / (Y1 - Y0) * 100;
+
+const bar = (tip, color) => `<div class="bar" tabindex="0" data-tip="${tip}" style="background:${color}"></div>`;
+$('#impactRows').innerHTML = impact.map(x =>
+  `<div class="row"><div class="lab">${x.m}</div><div class="track" data-w="${x.v}" data-l="0">${bar(`<b>−${x.v}% ${x.m.toLowerCase()}</b><br>${x.where}: ${x.d}`, 'var(--s1)')}<span class="val" style="left:calc(${x.v}% + 8px)">−${x.v}%</span></div></div>`).join('');
+$('#impactTable').innerHTML += impact.map(x => `<tr><td>${x.m}</td><td>−${x.v}%</td><td>${x.where}</td></tr>`).join('');
+
+$('#legend').innerHTML = Object.entries(colors).map(([k,c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('');
+$('#careerRows').innerHTML = roles.map(x =>
+  `<div class="row"><div class="lab">${x.r}</div><div class="track" data-w="${pct(x.e)-pct(x.s)}" data-l="${pct(x.s)}">${bar(`<b>${x.r}</b><br>${x.c} · ${x.d}`, colors[x.c]).replace('class="bar"','class="bar tl"')}</div></div>`).join('');
+$('#careerTable').innerHTML += roles.map(x => `<tr><td>${x.r}</td><td>${x.c}</td><td>${x.d}</td></tr>`).join('');
+$('#years').innerHTML = [2020,2022,2024,2026].map(y => `<span style="left:${pct(y)}%">${y}</span>`).join('');
+document.querySelectorAll('.track').forEach(t => t.firstElementChild.style.left = t.dataset.l + '%');
+
+// Tooltip (mouse and keyboard)
+const tip = $('#tip');
+const show = (el, x, y) => { tip.innerHTML = el.dataset.tip; tip.style.opacity = 1;
+  tip.style.left = Math.min(x + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (y + 14) + 'px'; };
+document.querySelectorAll('[data-tip]').forEach(el => {
+  el.addEventListener('mousemove', e => show(el, e.clientX, e.clientY));
+  el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); show(el, r.left, r.bottom); });
+  ['mouseleave','blur'].forEach(ev => el.addEventListener(ev, () => tip.style.opacity = 0));
+});
+
+// Count-up numbers
+const countUp = el => {
+  const to = +el.dataset.to, fmt = n => el.hasAttribute('data-sep') ? n.toLocaleString('en-US') : n;
+  if (reduce) return el.textContent = fmt(to);
+  const t0 = performance.now(), dur = 1400;
+  const step = t => { const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(Math.round(to * e)); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+
+// Reveal on scroll: fade sections in, grow bars, run counters
+const grow = sec => {
+  sec.querySelectorAll('.num').forEach(countUp);
+  sec.querySelectorAll('.track').forEach(t => t.firstElementChild.style.width = t.dataset.w + '%');
+  sec.querySelectorAll('.chart').forEach(c => c.classList.add('in'));
+};
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); grow(e.target); io.unobserve(e.target); }
+}), {threshold: .15});
+document.querySelectorAll('.reveal').forEach(s => reduce ? (s.classList.add('in'), grow(s)) : io.observe(s));
+
+// Typing effect on the role line
+if (!reduce) {
+  const el = $('#typed'), lines = ['Senior Analytical Engineer @ Money Fellows', 'Kimball models · Airflow · BigQuery', 'Data quality and reconciliation'];
+  let i = 0, j = lines[0].length, del = true;
+  setTimeout(function tick() {
+    const s = lines[i]; j += del ? -1 : 1; el.textContent = s.slice(0, j);
+    let wait = del ? 30 : 60;
+    if (del && j === 0) { del = false; i = (i + 1) % lines.length; }
+    else if (!del && j === lines[i].length) { del = true; wait = 2200; }
+    setTimeout(tick, wait);
+  }, 2500);
+}
+</script>
 </body>
 </html>
