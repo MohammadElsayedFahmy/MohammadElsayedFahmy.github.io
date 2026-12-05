@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mohammad Fahmy · Senior Analytical Engineer</title>
-<meta name="description" content="Senior Analytical Engineer in Cairo: Kimball data models, Airflow pipelines, BigQuery and data quality.">
+<title>Mohammad Fahmy · Senior Analytical Engineer (Analytics Engineering)</title>
+<meta name="description" content="Senior Analytical Engineer (analytics engineering) in Cairo: Kimball data models, Airflow pipelines, BigQuery, data quality and reconciliation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohammadelsayedfahmy.github.io/">
+<meta property="og:title" content="Mohammad Fahmy · Senior Analytical Engineer">
+<meta property="og:description" content="From dusty data to something that shines: data models, pipelines and data quality for fintech and banking.">
+<meta property="og:image" content="https://mohammadelsayedfahmy.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root{
   color-scheme:dark;
@@ -31,6 +38,7 @@ h2{font-size:1.5rem;margin:0 0 .4rem}
 .sub{color:var(--muted);margin:0 0 1.8rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px}
 
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* hero */
 .hero{position:relative;overflow:hidden;padding:6rem 0 4.5rem;border-bottom:1px solid var(--line)}
 .hero svg.bg{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
@@ -43,58 +51,15 @@ h2{font-size:1.5rem;margin:0 0 .4rem}
 .hero p.lead{max-width:40rem;color:var(--muted);margin:0 0 1.6rem}
 .links{display:flex;flex-wrap:wrap;gap:.6rem}
 .links a{border:1px solid var(--line);background:var(--card);padding:.45rem .95rem;border-radius:999px;color:var(--text);transition:border-color .2s,transform .2s}
+.links a.primary{background:var(--s1);border-color:var(--s1);color:#fff;font-weight:600}
 .links a:hover{border-color:var(--s1);transform:translateY(-2px);text-decoration:none}
 
 /* stat tiles */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1rem}
 .stat{padding:1.2rem 1.1rem;transition:transform .25s,border-color .25s}
 .stat:hover{transform:translateY(-4px);border-color:var(--s1)}
 .stat .v{font-size:2.1rem;font-weight:650;line-height:1.1}
 .stat .l{color:var(--muted);font-size:.92rem;margin-top:.35rem}
-
-/* pipeline */
-.pipe{display:flex;align-items:stretch;gap:0}
-.stage{flex:1;padding:1rem;min-width:0;transition:border-color .25s,box-shadow .25s}
-.stage:hover{border-color:var(--s1);box-shadow:0 0 0 4px var(--glow)}
-.stage b{display:block;margin-bottom:.3rem}
-.stage span{color:var(--muted);font-size:.88rem}
-.flow{position:relative;flex:0 0 2.2rem;align-self:center;height:2px;background:var(--line)}
-.flow::after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--s1);box-shadow:0 0 8px var(--s1);animation:flow 1.6s linear infinite}
-.flow:nth-of-type(4)::after{animation-delay:.4s}.flow:nth-of-type(6)::after{animation-delay:.8s}.flow:nth-of-type(8)::after{animation-delay:1.2s}
-@keyframes flow{from{left:0}to{left:calc(100% - 8px)}}
-.layers{display:flex;gap:.3rem;margin-top:.5rem}
-.layers i{flex:1;font-style:normal;font-size:.72rem;text-align:center;padding:.15rem 0;border-radius:4px;background:var(--glow);color:var(--text)}
-@media (max-width:760px){
-  .pipe{flex-direction:column}
-  .flow{flex-basis:1.8rem;width:2px;height:auto;align-self:center}
-  .flow::after{left:-3px;top:0;animation-name:flowv}
-  @keyframes flowv{from{top:0}to{top:calc(100% - 8px)}}
-}
-
-/* charts */
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-@media (max-width:860px){.charts{grid-template-columns:1fr}}
-.chart{padding:1.3rem 1.3rem 1rem}
-.chart h3{margin:0;font-size:1.05rem}
-.chart .sub{margin:.1rem 0 1.2rem;font-size:.9rem}
-.row{display:grid;grid-template-columns:9.5rem 1fr;align-items:center;gap:.7rem;margin-bottom:.9rem}
-.row .lab{font-size:.88rem;color:var(--muted);line-height:1.3}
-.track{position:relative;height:22px}
-.bar{position:absolute;top:0;bottom:0;border-radius:0 4px 4px 0;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);cursor:default;outline-offset:2px}
-.bar.span{border-radius:4px}
-.bar:hover,.bar:focus-visible{filter:brightness(1.15)}
-.val{position:absolute;top:50%;transform:translateY(-50%);font-size:.85rem;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .4s 1s}
-.in .val{opacity:1}
-.axis{display:grid;grid-template-columns:9.5rem 1fr;gap:.7rem;font-size:.75rem;color:var(--muted)}
-.ticks{position:relative;height:1.2rem;border-top:1px solid var(--line)}
-.ticks span{position:absolute;transform:translateX(-50%);top:.2rem}
-.legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.82rem;color:var(--muted);margin:-.4rem 0 1rem}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.35rem;vertical-align:-1px}
-details{margin-top:.6rem;font-size:.85rem;color:var(--muted)}
-summary{cursor:pointer}
-table{border-collapse:collapse;margin-top:.5rem;width:100%}
-td,th{text-align:left;padding:.25rem .5rem;border-bottom:1px solid var(--line)}
-#tip{position:fixed;z-index:10;pointer-events:none;background:var(--card);border:1px solid var(--line);color:var(--text);padding:.45rem .7rem;border-radius:8px;font-size:.85rem;max-width:16rem;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .15s}
 
 /* skills & projects */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
@@ -109,6 +74,8 @@ td,th{text-align:left;padding:.25rem .5rem;border-bottom:1px solid var(--line)}
 .project b{display:block;margin-bottom:.25rem}
 .project span{color:var(--muted);font-size:.88rem}
 .tag{display:inline-block;font-size:.72rem;color:var(--muted);margin-bottom:.4rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.cta{text-align:center;border-top:1px solid var(--line)}
+.cta .links{justify-content:center}
 footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.9rem}
 
 /* story */
@@ -128,7 +95,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
 #sparks path:nth-child(2n){animation-delay:.5s}
 @keyframes twinkle{50%{transform:scale(.3) rotate(45deg);opacity:.4}}
 .stage{position:absolute;top:.8rem;left:1rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.step{min-height:75vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s}
+.step{min-height:75vh;display:flex;flex-direction:column;justify-content:center;opacity:.45;transition:opacity .4s}
 .step.on{opacity:1}
 .step .n{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .step h3{font-size:1.6rem;margin:.25rem 0 .6rem;line-height:1.25}
@@ -231,24 +198,37 @@ section[id]{scroll-margin-top:3.5rem}
   </svg>
   <div class="wrap">
     <h1>Mohammad Fahmy</h1>
-    <p class="role"><span id="typed">Senior Analytical Engineer @ Money Fellows</span><span class="cursor" aria-hidden="true"></span></p>
+    <p class="role"><span class="sr-only">Senior Analytical Engineer at Money Fellows</span><span id="typed" aria-hidden="true">Senior Analytical Engineer @ Money Fellows</span><span class="cursor" aria-hidden="true"></span></p>
     <p class="lead">Nearly 7 years in data. I design Kimball dimensional models and daily and monthly data marts on a large cloud data warehouse, orchestrated with Apache Airflow and protected by automated data-quality and reconciliation controls. Based in Cairo, Egypt.</p>
     <nav class="links">
       <a href="https://github.com/MohammadElsayedFahmy">GitHub</a>
       <a href="https://www.linkedin.com/in/mohammadfahmy/">LinkedIn</a>
       <a href="https://www.kaggle.com/mohammadelsayedfahmy">Kaggle</a>
-      <a href="mailto:mohammadelsayedfahmy@gmail.com">Email</a>
+      <a class="primary" href="mailto:mohammadelsayedfahmy@gmail.com">Get in touch</a>
     </nav>
-    <a class="cue" href="#story">Scroll to see how raw data becomes something that shines <span>↓</span></a>
+    <a class="cue" href="#impact">Scroll to see how raw data becomes something that shines <span>↓</span></a>
   </div>
 </header>
 
 <nav class="topnav" aria-label="Sections"><div class="wrap">
   <b>Mohammad Fahmy</b>
-  <a href="#story">Story</a><a href="#impact">Impact</a><a href="#experience">Experience</a><a href="#platform">Platform</a><a href="#numbers">Numbers</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#projects">Projects</a>
+  <a href="#impact">Impact</a><a href="#story">Story</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
 </div><div id="prog"></div></nav>
 
 <main class="wrap">
+
+<section class="reveal" id="impact">
+  <span class="kick">At a glance</span>
+  <h2>Impact</h2>
+  <p class="sub">Results from production work in fintech and enterprise banking analytics.</p>
+  <div class="stats">
+    <div class="card stat"><div class="v">&lt;<span class="num" data-to="30">30</span> min</div><div class="l">Financial reconciliation, down from a multi-week manual process</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="40">40</span>%</div><div class="l">Lower monthly warehouse costs</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="60">60</span>%</div><div class="l">Fewer dashboards, focused on the KPIs people used</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="70">70</span>%</div><div class="l">Faster dashboard refresh</div></div>
+    <div class="card stat"><div class="v"><span class="num" data-to="15">15</span>+</div><div class="l">Batch and streaming Airflow pipelines</div></div>
+  </div>
+</section>
 
 <section id="story">
   <span class="kick">Chapter 01 · The craft</span>
@@ -256,7 +236,7 @@ section[id]{scroll-margin-top:3.5rem}
   <p class="sub">My career, told as one dataset's journey. Like restoring an antique: the value is already there, buried under dust. Scroll to watch it change.</p>
   <div class="story">
     <div class="viz" id="viz">
-      <svg id="sv" viewBox="0 0 400 400" role="img" aria-label="Dusty data points start flowing through pipelines, get cleaned of red anomalies, form a star schema, then a snowflake schema, become dashboards, a shining bar chart and finally a neural network">
+      <svg id="sv" viewBox="0 0 400 400" role="img" aria-label="Dusty data points start flowing through pipelines, get cleaned of red anomalies, form a star schema, then snowflaked dimensions, become dashboards, a shining bar chart and finally a neural network">
         <g id="links"></g><g id="dots"></g><g id="sparks" fill="#f2c14e"></g>
       </svg>
       <div class="stage" id="stage">Raw</div>
@@ -275,7 +255,7 @@ section[id]{scroll-margin-top:3.5rem}
       <div class="step"><span class="n">04 · Star schema</span><h3>Give it a shape</h3>
         <p><b>Kimball dimensional modelling</b>: facts at the centre, dimensions around them. SCD Type 2 and snapshot history tables keep every change, across raw, clean and business-ready layers.</p>
         <span class="where">Dimensional modelling</span></div>
-      <div class="step"><span class="n">05 · Snowflake schema</span><h3>Let the structure branch like ice</h3>
+      <div class="step"><span class="n">05 · Snowflaked dimensions</span><h3>Let the structure branch like ice</h3>
         <p>When hierarchies run deep, dimensions normalize into <b>snowflake branches</b>, each arm splitting into finer sub-dimensions. Star for speed, snowflake for structure, chosen per data mart in a warehouse of <b>thousands of tables</b>.</p>
         <span class="where">Warehouse design</span></div>
       <div class="step"><span class="n">06 · Dashboards</span><h3>Make it readable</h3>
@@ -291,22 +271,8 @@ section[id]{scroll-margin-top:3.5rem}
   </div>
 </section>
 
-<section class="reveal" id="impact">
-  <span class="kick">Chapter 02 · The proof</span>
-  <h2>Impact</h2>
-  <p class="sub">Results from production work in fintech and enterprise banking analytics.</p>
-  <div class="stats">
-    <div class="card stat"><div class="v">&lt;<span class="num" data-to="30">30</span> min</div><div class="l">Financial reconciliation, down from a multi-week manual process</div></div>
-    <div class="card stat"><div class="v"><span class="num" data-to="40">40</span>%</div><div class="l">Lower monthly warehouse costs</div></div>
-    <div class="card stat"><div class="v"><span class="num" data-to="60">60</span>%</div><div class="l">Fewer dashboards for banking clients, focused on the KPIs people used</div></div>
-    <div class="card stat"><div class="v"><span class="num" data-to="70">70</span>%</div><div class="l">Faster dashboard refresh</div></div>
-    <div class="card stat"><div class="v"><span class="num" data-to="15">15</span>+</div><div class="l">Batch and streaming Airflow pipelines</div></div>
-    <div class="card stat"><div class="v"><span class="num" data-to="270">270</span>+</div><div class="l">SQL and Python analyses delivered</div></div>
-  </div>
-</section>
-
 <section id="experience">
-  <span class="kick reveal">Chapter 03 · The journey</span>
+  <span class="kick reveal">Chapter 02 · The journey</span>
   <h2 class="reveal">Experience</h2>
   <p class="sub reveal">Nearly 7 years across fintech, enterprise banking analytics and edtech.</p>
   <div class="tl"><div class="fill"></div>
@@ -369,55 +335,14 @@ section[id]{scroll-margin-top:3.5rem}
   </div>
 </section>
 
-<section class="reveal" id="platform">
-  <span class="kick">Chapter 04 · The workshop</span>
-  <h2>How I build</h2>
-  <p class="sub">The shape of the data platform I work on, from source systems to dashboards and ML.</p>
-  <div class="pipe">
-    <div class="card stage"><b>Sources</b><span>REST APIs, file stores, webhooks, databases</span></div>
-    <div class="flow"></div>
-    <div class="card stage"><b>Ingestion</b><span>Docker on Cloud Run, Pub/Sub, Cloud Storage</span></div>
-    <div class="flow"></div>
-    <div class="card stage"><b>Orchestration</b><span>Airflow DAGs with sensors, retries, SLAs and backfills</span></div>
-    <div class="flow"></div>
-    <div class="card stage"><b>Warehouse</b><span>BigQuery and Dataform, Kimball models, SCD Type 2</span>
-      <div class="layers"><i>raw</i><i>clean</i><i>mart</i></div></div>
-    <div class="flow"></div>
-    <div class="card stage"><b>Consumers</b><span>Power BI, Metabase, ML feature datasets</span></div>
-  </div>
-</section>
-
-<section class="reveal" id="numbers">
-  <span class="kick">Chapter 05 · The evidence</span>
-  <h2>By the numbers</h2>
-  <p class="sub">Hover or tab to a bar for details.</p>
-  <div class="charts">
-    <div class="card chart" id="impact">
-      <h3>Reductions delivered</h3>
-      <p class="sub">Percent reduction from before to after</p>
-      <div id="impactRows"></div>
-      <div class="axis"><span></span><div class="ticks"><span style="left:0">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div></div>
-      <details><summary>View as table</summary><table id="impactTable"><tr><th>Metric</th><th>Reduction</th><th>Where</th></tr></table></details>
-    </div>
-    <div class="card chart" id="career">
-      <h3>Career timeline</h3>
-      <p class="sub">Roles from 2020 to today</p>
-      <div class="legend" id="legend"></div>
-      <div id="careerRows"></div>
-      <div class="axis"><span></span><div class="ticks" id="years"></div></div>
-      <details><summary>View as table</summary><table id="careerTable"><tr><th>Role</th><th>Company</th><th>Dates</th></tr></table></details>
-    </div>
-  </div>
-</section>
-
 <section class="reveal" id="skills">
-  <span class="kick">Chapter 06 · The tools</span>
+  <span class="kick">Chapter 03 · The tools</span>
   <h2>Skills</h2>
   <p class="sub">The tools I use day to day.</p>
   <div class="skills">
     <div class="card"><h3>SQL and modelling</h3><div class="chips"><span>BigQuery</span><span>SQL Server</span><span>MySQL</span><span>Query optimization</span><span>Kimball</span><span>Star schema</span><span>SCD Type 2</span><span>Data marts</span></div></div>
     <div class="card"><h3>Data engineering</h3><div class="chips"><span>Apache Airflow</span><span>Dataform</span><span>ETL/ELT</span><span>Pub/Sub</span><span>Streaming</span><span>API integrations</span><span>Docker</span><span>CI/CD</span></div></div>
-    <div class="card"><h3>Cloud</h3><div class="chips"><span>BigQuery</span><span>Cloud Run</span><span>Cloud Storage</span><span>AWS S3</span><span>AWS Glue</span><span>Redshift (in training)</span></div></div>
+    <div class="card"><h3>Cloud</h3><div class="chips"><span>BigQuery</span><span>Cloud Run</span><span>Cloud Storage</span><span>AWS (applied in analytics)</span><span>S3, Glue, Redshift (in training)</span></div></div>
     <div class="card"><h3>Quality and governance</h3><div class="chips"><span>Data-quality assertions</span><span>Reconciliation</span><span>PII masking</span><span>Access control</span><span>Lineage</span><span>Data dictionaries</span></div></div>
     <div class="card"><h3>Python and ML</h3><div class="chips"><span>pandas</span><span>scikit-learn</span><span>PyTorch</span><span>Anomaly detection</span><span>Feature datasets</span><span>Statistics</span></div></div>
     <div class="card"><h3>BI</h3><div class="chips"><span>Power BI</span><span>DAX</span><span>Tableau</span><span>Metabase</span></div></div>
@@ -425,7 +350,7 @@ section[id]{scroll-margin-top:3.5rem}
 </section>
 
 <section class="reveal" id="education">
-  <span class="kick">Chapter 07 · The apprenticeship</span>
+  <span class="kick">Chapter 04 · The apprenticeship</span>
   <h2>Education and certifications</h2>
   <p class="sub">Always learning, currently deepening AWS data engineering.</p>
   <div class="edu">
@@ -443,7 +368,7 @@ section[id]{scroll-margin-top:3.5rem}
 </section>
 
 <section class="reveal" id="projects">
-  <span class="kick">Chapter 08 · Early works</span>
+  <span class="kick">Chapter 05 · Early works</span>
   <h2>Learning projects</h2>
   <p class="sub">Production work lives in private company repositories. These are from my Udacity nanodegrees and earlier study.</p>
   <div class="projects">
@@ -458,50 +383,17 @@ section[id]{scroll-margin-top:3.5rem}
 
 </main>
 
-<footer><div class="wrap">Mohammad Fahmy · Cairo, Egypt · <a href="https://github.com/MohammadElsayedFahmy">GitHub</a> · <a href="https://www.linkedin.com/in/mohammadfahmy/">LinkedIn</a></div></footer>
+<section class="wrap cta reveal" id="contact">
+  <h2>Let's talk data</h2>
+  <p class="sub">Open to conversations about analytics engineering and data platform roles.</p>
+  <nav class="links"><a class="primary" href="mailto:mohammadelsayedfahmy@gmail.com">Email me</a><a href="https://www.linkedin.com/in/mohammadfahmy/">LinkedIn</a></nav>
+</section>
 
-<div id="tip" role="tooltip"></div>
+<footer><div class="wrap">Mohammad Fahmy · Cairo, Egypt · <a href="https://github.com/MohammadElsayedFahmy">GitHub</a> · <a href="https://www.linkedin.com/in/mohammadfahmy/">LinkedIn</a></div></footer>
 
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
-
-// Charts data (all figures from the resume)
-const impact = [
-  {m:'Warehouse cost', v:40, where:'Money Fellows', d:'SQL optimization, partitioning and clustering'},
-  {m:'Dashboard count', v:60, where:'Knowledge Net', d:'Aligned delivery with the KPIs stakeholders used'},
-  {m:'Dashboard refresh time', v:70, where:'Knowledge Net', d:'Optimized data models, DirectQuery vs Import'},
-];
-const colors = {'Gammal Tech':'var(--s2)','Money Fellows':'var(--s1)','Knowledge Net':'var(--s3)'};
-const roles = [
-  {r:'Data & BI Analyst', c:'Gammal Tech', s:2020+1/12, e:2022+7/12, d:'Feb 2020 – Aug 2022'},
-  {r:'Data & BI Analyst', c:'Money Fellows', s:2022+10/12, e:2024+6/12, d:'Nov 2022 – Jul 2024'},
-  {r:'Senior BI Analyst', c:'Knowledge Net', s:2024+6/12, e:2025+5/12, d:'Jul 2024 – Jun 2025'},
-  {r:'Senior Analytical Engineer', c:'Money Fellows', s:2025+6/12, e:2026+11/12, d:'Jul 2025 – present'},
-];
-const Y0 = 2020, Y1 = 2027, pct = y => (y - Y0) / (Y1 - Y0) * 100;
-
-const bar = (tip, color) => `<div class="bar" tabindex="0" data-tip="${tip}" style="background:${color}"></div>`;
-$('#impactRows').innerHTML = impact.map(x =>
-  `<div class="row"><div class="lab">${x.m}</div><div class="track" data-w="${x.v}" data-l="0">${bar(`<b>−${x.v}% ${x.m.toLowerCase()}</b><br>${x.where}: ${x.d}`, 'var(--s1)')}<span class="val" style="left:calc(${x.v}% + 8px)">−${x.v}%</span></div></div>`).join('');
-$('#impactTable').innerHTML += impact.map(x => `<tr><td>${x.m}</td><td>−${x.v}%</td><td>${x.where}</td></tr>`).join('');
-
-$('#legend').innerHTML = Object.entries(colors).map(([k,c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('');
-$('#careerRows').innerHTML = roles.map(x =>
-  `<div class="row"><div class="lab">${x.r}</div><div class="track" data-w="${pct(x.e)-pct(x.s)}" data-l="${pct(x.s)}">${bar(`<b>${x.r}</b><br>${x.c} · ${x.d}`, colors[x.c]).replace('class="bar"','class="bar span"')}</div></div>`).join('');
-$('#careerTable').innerHTML += roles.map(x => `<tr><td>${x.r}</td><td>${x.c}</td><td>${x.d}</td></tr>`).join('');
-$('#years').innerHTML = [2020,2022,2024,2026].map(y => `<span style="left:${pct(y)}%">${y}</span>`).join('');
-document.querySelectorAll('.track').forEach(t => t.firstElementChild.style.left = t.dataset.l + '%');
-
-// Tooltip (mouse and keyboard)
-const tip = $('#tip');
-const show = (el, x, y) => { tip.innerHTML = el.dataset.tip; tip.style.opacity = 1;
-  tip.style.left = Math.min(x + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (y + 14) + 'px'; };
-document.querySelectorAll('[data-tip]').forEach(el => {
-  el.addEventListener('mousemove', e => show(el, e.clientX, e.clientY));
-  el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); show(el, r.left, r.bottom); });
-  ['mouseleave','blur'].forEach(ev => el.addEventListener(ev, () => tip.style.opacity = 0));
-});
 
 // Count-up numbers
 const countUp = el => {
@@ -513,11 +405,9 @@ const countUp = el => {
   requestAnimationFrame(step);
 };
 
-// Reveal on scroll: fade sections in, grow bars, run counters
+// Reveal on scroll: fade sections in, run counters
 const grow = sec => {
   sec.querySelectorAll('.num').forEach(countUp);
-  sec.querySelectorAll('.track').forEach(t => t.firstElementChild.style.width = t.dataset.w + '%');
-  sec.querySelectorAll('.chart').forEach(c => c.classList.add('in'));
 };
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); grow(e.target); io.unobserve(e.target); }
@@ -548,7 +438,7 @@ addEventListener('scroll', onScroll, {passive: true}); onScroll();
 // Story: one dataset's journey, scrubbed by scroll (8 shapes, see the .step texts)
 (() => {
   const NS = 'http://www.w3.org/2000/svg', N = 64, viz = $('#viz'), steps = [...document.querySelectorAll('.step')], K = steps.length - 1;
-  const names = ['Raw', 'Flowing', 'Cleaned', 'Star schema', 'Snowflake schema', 'Dashboards', 'Shining', 'Learning'];
+  const names = ['Raw', 'Flowing', 'Cleaned', 'Star schema', 'Snowflaked dimensions', 'Dashboards', 'Shining', 'Learning'];
   const hex = h => { h = h.trim().replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
   const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return parent.appendChild(e); };
