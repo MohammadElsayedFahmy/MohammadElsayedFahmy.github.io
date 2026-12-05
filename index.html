@@ -81,7 +81,7 @@ h2{font-size:1.5rem;margin:0 0 .4rem}
 .row .lab{font-size:.88rem;color:var(--muted);line-height:1.3}
 .track{position:relative;height:22px}
 .bar{position:absolute;top:0;bottom:0;border-radius:0 4px 4px 0;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);cursor:default;outline-offset:2px}
-.bar.tl{border-radius:4px}
+.bar.span{border-radius:4px}
 .bar:hover,.bar:focus-visible{filter:brightness(1.15)}
 .val{position:absolute;top:50%;transform:translateY(-50%);font-size:.85rem;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .4s 1s}
 .in .val{opacity:1}
@@ -405,7 +405,7 @@ $('#impactTable').innerHTML += impact.map(x => `<tr><td>${x.m}</td><td>−${x.v}
 
 $('#legend').innerHTML = Object.entries(colors).map(([k,c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('');
 $('#careerRows').innerHTML = roles.map(x =>
-  `<div class="row"><div class="lab">${x.r}</div><div class="track" data-w="${pct(x.e)-pct(x.s)}" data-l="${pct(x.s)}">${bar(`<b>${x.r}</b><br>${x.c} · ${x.d}`, colors[x.c]).replace('class="bar"','class="bar tl"')}</div></div>`).join('');
+  `<div class="row"><div class="lab">${x.r}</div><div class="track" data-w="${pct(x.e)-pct(x.s)}" data-l="${pct(x.s)}">${bar(`<b>${x.r}</b><br>${x.c} · ${x.d}`, colors[x.c]).replace('class="bar"','class="bar span"')}</div></div>`).join('');
 $('#careerTable').innerHTML += roles.map(x => `<tr><td>${x.r}</td><td>${x.c}</td><td>${x.d}</td></tr>`).join('');
 $('#years').innerHTML = [2020,2022,2024,2026].map(y => `<span style="left:${pct(y)}%">${y}</span>`).join('');
 document.querySelectorAll('.track').forEach(t => t.firstElementChild.style.left = t.dataset.l + '%');
