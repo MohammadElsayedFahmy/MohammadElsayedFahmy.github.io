@@ -12,25 +12,27 @@
 <meta property="og:image" content="https://mohammadelsayedfahmy.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   color-scheme:dark;
   --bg:#0d1117;--card:#161b22;--line:#30363d;
   --text:#e6edf3;--muted:#9da7b3;
   --s1:#338ced;--s2:#e76624;--s3:#00a888;
-  --glow:rgba(51,140,237,.18);
+  --glow:rgba(51,140,237,.18);--link:#4493f8;--btn:#1f6feb;
 }
 @media (prefers-color-scheme:light){:root{
   color-scheme:light;
   --bg:#ffffff;--card:#f6f8fa;--line:#d0d7de;
   --text:#1f2328;--muted:#59636e;
   --s1:#257de0;--s2:#f47230;--s3:#00b894;
-  --glow:rgba(37,125,224,.12);
+  --glow:rgba(37,125,224,.12);--link:#0969da;--btn:#0969da;
 }}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:1.02rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--s1);text-decoration:none}
+a{color:var(--link);text-decoration:none}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
 a:hover{text-decoration:underline}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
 section{padding:3.5rem 0}
@@ -45,19 +47,19 @@ h2{font-size:1.5rem;margin:0 0 .4rem}
 .hero .wrap{position:relative}
 .hero h1{font-size:clamp(2.4rem,6vw,3.8rem);line-height:1.1;margin:0 0 .6rem;
   background:linear-gradient(90deg,var(--text),var(--s1) 60%,var(--s3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font-size:1.2rem;font-weight:600;margin:0 0 1rem}
+.role{font-size:1.2rem;font-weight:600;margin:0 0 1rem;min-height:1.6em}
+@media (max-width:520px){.role{min-height:3.2em}}
 .role .cursor{display:inline-block;width:2px;height:1.1em;background:var(--s1);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .hero p.lead{max-width:40rem;color:var(--muted);margin:0 0 1.6rem}
 .links{display:flex;flex-wrap:wrap;gap:.6rem}
 .links a{border:1px solid var(--line);background:var(--card);padding:.45rem .95rem;border-radius:999px;color:var(--text);transition:border-color .2s,transform .2s}
-.links a.primary{background:var(--s1);border-color:var(--s1);color:#fff;font-weight:600}
+.links a.primary{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
 .links a:hover{border-color:var(--s1);transform:translateY(-2px);text-decoration:none}
 
 /* stat tiles */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1rem}
-.stat{padding:1.2rem 1.1rem;transition:transform .25s,border-color .25s}
-.stat:hover{transform:translateY(-4px);border-color:var(--s1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:1rem}
+.stat{padding:1.2rem 1.1rem}
 .stat .v{font-size:2.1rem;font-weight:650;line-height:1.1}
 .stat .l{color:var(--muted);font-size:.92rem;margin-top:.35rem}
 
@@ -66,8 +68,7 @@ h2{font-size:1.5rem;margin:0 0 .4rem}
 .skills .card{padding:1.1rem}
 .skills h3{margin:0 0 .6rem;font-size:.95rem}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.chips span{font-size:.8rem;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line);transition:border-color .2s,color .2s}
-.chips span:hover{border-color:var(--s1);color:var(--s1)}
+.chips span{font-size:.8rem;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line)}
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
 .project{display:block;padding:1.1rem;color:var(--text);transition:transform .25s,border-color .25s}
 .project:hover{transform:translateY(-4px);border-color:var(--s1);text-decoration:none}
@@ -79,7 +80,7 @@ h2{font-size:1.5rem;margin:0 0 .4rem}
 footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.9rem}
 
 /* story */
-.kick{display:block;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--s1);margin-bottom:.35rem}
+.kick{display:block;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--link);margin-bottom:.35rem}
 .cue{display:inline-block;margin-top:2.2rem;color:var(--muted);font-size:.9rem}
 .cue span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
@@ -95,7 +96,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
 #sparks path:nth-child(2n){animation-delay:.5s}
 @keyframes twinkle{50%{transform:scale(.3) rotate(45deg);opacity:.4}}
 .stage{position:absolute;top:.8rem;left:1rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.step{min-height:75vh;display:flex;flex-direction:column;justify-content:center;opacity:.45;transition:opacity .4s}
+.step{min-height:75vh;display:flex;flex-direction:column;justify-content:center;opacity:.55;transition:opacity .4s}
 .step.on{opacity:1}
 .step .n{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .step h3{font-size:1.6rem;margin:.25rem 0 .6rem;line-height:1.25}
@@ -114,9 +115,12 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
 /* sticky nav + progress */
 .topnav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topnav .wrap{display:flex;gap:1.2rem;align-items:center;height:3.2rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-.topnav b{margin-right:auto;font-size:.95rem}
+.topnav .brand{margin-right:auto;font-size:.95rem;font-weight:700;color:var(--text)}
+@media (max-width:600px){.topnav .brand{display:none}.topnav .wrap{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 .topnav a{color:var(--muted);font-size:.88rem}
 .topnav a.on,.topnav a:hover{color:var(--text);text-decoration:none}
+.topnav a.on{box-shadow:inset 0 -2px var(--s1)}
+.topnav a:not(.brand){display:flex;align-items:center;height:100%}
 #prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--s1),var(--s3))}
 section[id]{scroll-margin-top:3.5rem}
 
@@ -132,21 +136,22 @@ section[id]{scroll-margin-top:3.5rem}
 .job .co{font-weight:600;color:var(--text)}
 .job .meta{color:var(--muted);font-size:.88rem}
 .job .when{color:var(--muted);font-size:.88rem;text-align:right}
+@media (max-width:600px){.job .when{text-align:left}.job{padding:1.1rem}}
 .badge{display:inline-block;font-size:.72rem;font-weight:600;padding:.1rem .5rem;border-radius:999px;border:1px solid var(--c);margin-left:.4rem;vertical-align:2px}
 .kpis{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 .4rem}
 .kpi{padding:.5rem .8rem;border-radius:10px;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
 .kpi b{display:block;font-size:1.15rem;line-height:1.2}
 .kpi span{font-size:.78rem;color:var(--muted)}
 .job ul{margin:.8rem 0 0;padding-left:1.1rem}
-.job li{margin-bottom:.45rem;opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i) * 70ms + .2s)}
-.job.in li{opacity:1;transform:none}
+.job li{margin-bottom:.45rem}
+.js .job li{opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i) * 70ms + .2s)}
+.js .job.in li{opacity:1;transform:none}
 .job li::marker{color:var(--c)}
 .job .chips{margin-top:.9rem}
 
 /* education */
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}
-.edu .card{padding:1.1rem 1.2rem;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
-.edu .card:hover{transform:translateY(-4px);border-color:var(--s1)}
+.edu .card{padding:1.1rem 1.2rem;position:relative;overflow:hidden}
 .edu b{display:block}
 .edu .meta{color:var(--muted);font-size:.86rem;margin-top:.2rem}
 .edu .yr{font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
@@ -161,13 +166,12 @@ section[id]{scroll-margin-top:3.5rem}
 .in .meter i{width:var(--w)}
 
 /* scroll reveal */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-  .job li{opacity:1;transform:none}
+  .js .reveal,.js .job li{opacity:1;transform:none}
   .tl .fill{height:100%!important}
   #sparks path{animation:none}
   .hero svg.bg circle{display:none}
@@ -177,7 +181,7 @@ section[id]{scroll-margin-top:3.5rem}
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" id="top">
   <svg class="bg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--s1)" stop-opacity="0"/><stop offset=".5" stop-color="var(--s1)" stop-opacity=".5"/><stop offset="1" stop-color="var(--s3)" stop-opacity="0"/></linearGradient>
@@ -206,12 +210,12 @@ section[id]{scroll-margin-top:3.5rem}
       <a href="https://www.kaggle.com/mohammadelsayedfahmy">Kaggle</a>
       <a class="primary" href="mailto:mohammadelsayedfahmy@gmail.com">Get in touch</a>
     </nav>
-    <a class="cue" href="#impact">Scroll to see how raw data becomes something that shines <span>↓</span></a>
+    <a class="cue" href="#impact">Scroll to explore <span>↓</span></a>
   </div>
 </header>
 
 <nav class="topnav" aria-label="Sections"><div class="wrap">
-  <b>Mohammad Fahmy</b>
+  <a class="brand" href="#top">Mohammad Fahmy</a>
   <a href="#impact">Impact</a><a href="#story">Story</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
 </div><div id="prog"></div></nav>
 
@@ -424,14 +428,15 @@ document.querySelectorAll('[data-from]').forEach(el => {
 document.querySelectorAll('.job li').forEach(li => li.style.setProperty('--i', [...li.parentNode.children].indexOf(li)));
 
 // Scroll progress, timeline fill and active nav link
-const tl = $('.tl'), fill = $('.tl .fill'), prog = $('#prog'), links = [...document.querySelectorAll('.topnav a')];
+const tl = $('.tl'), fill = $('.tl .fill'), prog = $('#prog'), links = [...document.querySelectorAll('.topnav a:not(.brand)')], navWrap = $('.topnav .wrap'); let curLink;
 const onScroll = () => {
   const h = document.documentElement;
   prog.style.width = (h.scrollTop / (h.scrollHeight - innerHeight) * 100) + '%';
   const r = tl.getBoundingClientRect();
   fill.style.height = Math.max(0, Math.min(r.height, innerHeight * .6 - r.top)) + 'px';
   let cur; links.forEach(a => { if ($(a.hash).getBoundingClientRect().top < innerHeight * .4) cur = a; });
-  links.forEach(a => a.classList.toggle('on', a === cur));
+  if (cur !== curLink) { curLink = cur; links.forEach(a => a.classList.toggle('on', a === cur));
+    if (cur && navWrap.scrollWidth > navWrap.clientWidth) navWrap.scrollTo({left: cur.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth'}); }
 };
 addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
